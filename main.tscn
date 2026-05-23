@@ -45,16 +45,6 @@ polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 visible = false
 polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
-[node name="player" parent="." unique_id=1558199465 node_paths=PackedStringArray("camera", "camera_fixed_parent", "help_label", "mode_label", "camera_label") groups=["player"] instance=ExtResource("3")]
-position = Vector2(108.528, 242.682)
-SPEED = 160.0
-MAX_HEALTH = 100.0
-camera = NodePath("../Camera2D")
-camera_fixed_parent = NodePath("../level1")
-help_label = NodePath("../CanvasLayer/HelpLabel")
-mode_label = NodePath("../CanvasLayer/ModeLabel")
-camera_label = NodePath("../CanvasLayer/CameraLabel")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=228625480]
 position = Vector2(108.528, 242.682)
 position_smoothing_speed = 0.0
@@ -85,20 +75,26 @@ offset_bottom = 71.0
 theme_override_colors/font_color = Color(0.972549, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
 
-[node name="HelpLabel" type="Label" parent="CanvasLayer" unique_id=1167474748]
-offset_left = 212.0
-offset_top = 585.0
-offset_right = 252.0
-offset_bottom = 620.0
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_font_sizes/font_size = 25
-
 [node name="CameraLabel" type="Label" parent="CanvasLayer" unique_id=971939698]
 offset_left = 844.0
 offset_top = 31.0
 offset_right = 884.0
 offset_bottom = 66.0
 theme_override_colors/font_color = Color(0, 0.03529412, 1, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="HelpLabel" type="Label" parent="CanvasLayer" unique_id=1180500481]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -35.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 0.047058824, 1)
 theme_override_font_sizes/font_size = 25
 
 [node name="background" type="Sprite2D" parent="." unique_id=1411908040]
@@ -111,9 +107,15 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1000, 640)
 region_filter_clip_enabled = true
 
+[node name="player" parent="." unique_id=787780432 node_paths=PackedStringArray("camera", "camera_fixed_parent", "mode_label", "camera_label", "help_label") instance=ExtResource("3")]
+position = Vector2(68, 281)
+camera = NodePath("../Camera2D")
+camera_fixed_parent = NodePath("..")
+mode_label = NodePath("../CanvasLayer/ModeLabel")
+camera_label = NodePath("../CanvasLayer/CameraLabel")
+help_label = NodePath("../CanvasLayer/HelpLabel")
+
 [connection signal="body_entered" from="level1/obstacles/hurtZone" to="level1/obstacles/hurtZone" method="_on_zone_body_enter"]
 [connection signal="body_exited" from="level1/obstacles/hurtZone" to="level1/obstacles/hurtZone" method="_on_zone_body_exit"]
 [connection signal="body_entered" from="level1/obstacles/healZone" to="level1/obstacles/healZone" method="_on_zone_body_enter"]
 [connection signal="body_exited" from="level1/obstacles/healZone" to="level1/obstacles/healZone" method="_on_zone_body_exit"]
-[connection signal="health_change" from="player" to="CanvasLayer/HUD" method="_on_health_change"]
-[connection signal="im_dead" from="player" to="CanvasLayer/HUD" method="_on_player_im_dead"]

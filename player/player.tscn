@@ -1,28 +1,33 @@
-[gd_scene load_steps=4 format=3 uid="uid://dl20c6v8jnswi"]
+[gd_scene format=3 uid="uid://dl20c6v8jnswi"]
 
-[ext_resource type="Script" uid="uid://btgpimddubsoo" path="res://player/player.gd" id="1"]
+[ext_resource type="Script" uid="uid://btgpimddubsoo" path="res://player/player_base.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cfjs8i0ek8yot" path="res://player/player.png" id="2"]
+[ext_resource type="Script" uid="uid://b37g45kg6x8ny" path="res://player/follow_mouse_mode.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://bdoptsy5fwlet" path="res://player/tap_mode.gd" id="4_yw30f"]
+[ext_resource type="Script" uid="uid://ub41rueofl6q" path="res://player/polling_mode.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://b6hpfahwxnvum" path="res://player/events_mode.gd" id="6_g6k8r"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(15.8, 15.8)
 
-[node name="player" type="CharacterBody2D"]
-input_pickable = false
-shapes/0/shape = SubResource("1")
-shapes/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-shapes/0/trigger = false
-collision_layer = 1
-collision_mask = 1
-collision/safe_margin = 0.01
+[node name="player" type="CharacterBody2D" unique_id=787780432]
 script = ExtResource("1")
-SPEED = 160
-MAX_HEALTH = 100
 
-[node name="sprite" type="Sprite2D" parent="."]
+[node name="sprite" type="Sprite2D" parent="." unique_id=199120081]
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1750142661]
 visible = false
 shape = SubResource("1")
-trigger = false
-_update_shape_index = 0
+
+[node name="FollowMouseMode" type="Node" parent="." unique_id=523328209 groups=["control_mode"]]
+script = ExtResource("3_g1dw6")
+
+[node name="TapMode" type="Node" parent="." unique_id=1462962560 groups=["control_mode"]]
+script = ExtResource("4_yw30f")
+
+[node name="PollingMode" type="Node" parent="." unique_id=1995109446 groups=["control_mode"]]
+script = ExtResource("5_qjkh3")
+
+[node name="EventsMode" type="Node" parent="." unique_id=1609168158 groups=["control_mode"]]
+script = ExtResource("6_g6k8r")
